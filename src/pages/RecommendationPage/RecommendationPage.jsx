@@ -69,7 +69,7 @@ export default function RecommendationPage() {
                         <Pagination />
                     </>
                 ) : (
-                    <p>No recommendations available. Try watching more movies!</p>
+                    <p></p>
                 )}
             </div>
         </div>

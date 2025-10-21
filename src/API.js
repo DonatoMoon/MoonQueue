@@ -1,15 +1,17 @@
 import axios from "axios";
 import { toast } from "react-hot-toast";
 
-axios.defaults.baseURL = "https://api.themoviedb.org/3/";
-const API_KEY = "30da0ae8ce19ff0019a87a2e60d710f1";
+axios.defaults.baseURL = import.meta.env.VITE_TMDB_BASE_URL;
+
+const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
+const BEARER = import.meta.env.VITE_TMDB_BEARER;
 
 const options = {
   headers: {
-    Authorization:
-        "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIzMGRhMGFlOGNlMTlmZjAwMTlhODdhMmU2MGQ3MTBmMSIsInN1YiI6IjY1ZDhlNTBlNDJmMTlmMDE2MzE5ZDMyOCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.Yd-6bmHkQ9Q3U1Ips1Ok0-P7UF-PhPSzPL5CBgt03Xs",
+    Authorization: `Bearer ${BEARER}`,
   },
 };
+
 
 // export const getPopularMovies = async () => {
 //   const url = "/movie/popular?language=uk-UA&page=1";
